@@ -1,0 +1,141 @@
+app:
+  description: Read saved Ace AI Dialogue data in one read-only workflow.
+  icon: 💬
+  icon_background: '#E6F4FF'
+  icon_type: emoji
+  mode: workflow
+  name: List Saved Ace Conversations
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    sensitive_word_avoidance:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - source: start
+      sourceHandle: source
+      target: recover
+      targetHandle: target
+      type: custom
+      zIndex: 0
+      id: start-recover
+      data:
+        sourceType: start
+        targetType: tool
+        isInIteration: false
+        isInLoop: false
+    - source: recover
+      sourceHandle: source
+      target: end
+      targetHandle: target
+      type: custom
+      zIndex: 0
+      id: recover-end
+      data:
+        sourceType: tool
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables: []
+      height: 73
+      id: start
+      position:
+        x: 0
+        y: 100
+      positionAbsolute:
+        x: 0
+        y: 100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        provider_id: acedatacloud/ace_workflow_tools/ace_workflow_tools
+        provider_name: acedatacloud/ace_workflow_tools/ace_workflow_tools
+        provider_type: builtin
+        retry_config:
+          max_retries: 0
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        title: List Saved Ace Conversations
+        tool_configurations:
+          offset:
+            type: constant
+            value: 3
+          limit:
+            type: constant
+            value: 2
+        tool_label: List Saved Ace Conversations
+        tool_name: list_conversations
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 166
+      id: recover
+      position:
+        x: 300
+        y: 100
+      positionAbsolute:
+        x: 300
+        y: 100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - recover
+          - items
+          value_type: array[object]
+          variable: items
+        - value_selector:
+          - recover
+          - total
+          value_type: number
+          variable: total
+        selected: true
+        title: Output
+        type: end
+      height: 270
+      id: end
+      position:
+        x: 600
+        y: 100
+      positionAbsolute:
+        x: 600
+        y: 100
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 60
+      y: 160
+      zoom: 0.8
+  rag_pipeline_variables: []

@@ -1,0 +1,32 @@
+identity:
+  name: shorten_url
+  author: acedatacloud
+  label:
+    en_US: Shorten URL
+    zh_Hans: 生成短链接
+description:
+  human:
+    en_US: Turn one web URL into a short link for sharing.
+    zh_Hans: 将一个网页链接转换为便于分享的短链接。
+  llm: Create one short link. Use a public HTTP or HTTPS destination supplied by the user. Return the short_url for downstream nodes.
+parameters:
+  - name: url
+    type: string
+    required: true
+    label:
+      en_US: Destination URL
+      zh_Hans: 目标链接
+    human_description:
+      en_US: Absolute HTTP or HTTPS URL to shorten, including any public query parameters.
+      zh_Hans: 要缩短的完整 HTTP 或 HTTPS 链接，可包含公开查询参数。
+    llm_description: The full HTTP or HTTPS URL to shorten. Do not send credentials or private links.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    short_url:
+      type: string
+      description: The shareable short URL returned by Ace Data Cloud.
+extra:
+  python:
+    source: tools/shorten_url.py

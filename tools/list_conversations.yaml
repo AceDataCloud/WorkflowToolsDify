@@ -1,0 +1,51 @@
+identity:
+  name: list_conversations
+  author: acedatacloud
+  label:
+    en_US: List Saved Conversations
+    zh_Hans: 查询已保存的对话
+description:
+  human:
+    en_US: List summaries of saved Ace AI Dialogue conversations available to the configured Ace identity.
+    zh_Hans: 按配置的 Ace 身份分页读取对话摘要。
+  llm: List saved Ace AI Dialogue conversation summaries with pagination.
+parameters:
+  - name: offset
+    type: number
+    required: false
+    default: 0
+    label:
+      en_US: Offset
+      zh_Hans: 偏移量
+    human_description:
+      en_US: Offset from 0 to 10000.
+      zh_Hans: 0 到 10000 的偏移量。
+    form: form
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    label:
+      en_US: Page size
+      zh_Hans: 每页条数
+    human_description:
+      en_US: Select 1 to 20 summaries.
+      zh_Hans: 每页返回 1 到 20 条摘要。
+    form: form
+output_schema:
+  type: object
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+        properties:
+          conversation_id: {type: string}
+          title: {type: string}
+          model: {type: string}
+          model_group: {type: string}
+          updated_at: {type: number}
+    total: {type: number}
+extra:
+  python:
+    source: tools/list_conversations.py

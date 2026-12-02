@@ -1,0 +1,123 @@
+identity:
+  name: get_task
+  author: acedatacloud
+  label:
+    en_US: Get Original WebExtrator Task
+    zh_Hans: 查询 WebExtrator 原任务
+description:
+  human:
+    en_US: Read an original WebExtrator task by its task ID or trace ID under the
+      authorized account.
+    zh_Hans: 查询 WebExtrator 原任务
+  llm: Read an original WebExtrator task by its task ID or trace ID under the authorized
+    account.
+parameters:
+- name: reference
+  type: string
+  required: true
+  label:
+    en_US: Original task or trace ID
+    zh_Hans: 原任务 ID 或 Trace ID
+  human_description:
+    en_US: The task ID or trace ID from the original render or extract request.
+    zh_Hans: 原任务 ID 或 Trace ID
+  llm_description: The task ID or trace ID from the original render or extract request.
+  form: llm
+- name: lookup
+  type: select
+  required: true
+  label:
+    en_US: Original reference type
+    zh_Hans: 原任务引用类型
+  human_description:
+    en_US: Original reference type
+    zh_Hans: 原任务引用类型
+  form: form
+  default: id
+  options:
+  - value: id
+    label:
+      en_US: Task ID
+      zh_Hans: 任务 ID
+  - value: trace_id
+    label:
+      en_US: Trace ID
+      zh_Hans: Trace ID
+- name: wait_seconds
+  type: select
+  required: true
+  label:
+    en_US: Wait for the same task
+    zh_Hans: 等待同一任务
+  human_description:
+    en_US: Wait for the same task
+    zh_Hans: 等待同一任务
+  form: form
+  default: '0'
+  options:
+  - value: '0'
+    label:
+      en_US: 0 seconds
+      zh_Hans: 0 秒
+  - value: '10'
+    label:
+      en_US: 10 seconds
+      zh_Hans: 10 秒
+  - value: '20'
+    label:
+      en_US: 20 seconds
+      zh_Hans: 20 秒
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: pending, completed, failed or unresolved.
+    task_id:
+      type: string
+      description: Original task ID.
+    trace_id:
+      type: string
+      description: Original trace ID.
+    kind:
+      type: string
+      description: extract or render.
+    source_url:
+      type: string
+      description: Requested public webpage URL.
+    final_url:
+      type: string
+      description: Final public webpage URL.
+    title:
+      type: string
+      description: Webpage title.
+    description:
+      type: string
+      description: Extracted webpage description.
+    content_type:
+      type: string
+      description: Detected extraction content type.
+    markdown:
+      type: string
+      description: Untrusted extracted Markdown as text.
+    rendered_text:
+      type: string
+      description: Untrusted visible text returned by the browser.
+    rendered_html:
+      type: string
+      description: Untrusted rendered HTML as a string.
+    page_http_status:
+      type: number
+      description: Main navigation HTTP status. Zero if unavailable.
+    structured:
+      type: object
+      description: Structured webpage data available from extract.
+    truncated:
+      type: boolean
+      description: True when an output exceeded its size limit.
+    error_code:
+      type: string
+      description: Sanitized terminal error.
+extra:
+  python:
+    source: tools/get_task.py

@@ -1,0 +1,160 @@
+app:
+  description: Read known document bytes and emit the requested typed fields.
+  icon: 📄
+  icon_background: '#E6F4FF'
+  icon_type: emoji
+  mode: workflow
+  name: Extract Image Fields
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    sensitive_word_avoidance:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - source: start
+      sourceHandle: source
+      target: recover
+      targetHandle: target
+      type: custom
+      zIndex: 0
+      id: start-recover
+      data:
+        sourceType: start
+        targetType: tool
+        isInIteration: false
+        isInLoop: false
+    - source: recover
+      sourceHandle: source
+      target: end
+      targetHandle: target
+      type: custom
+      zIndex: 0
+      id: recover-end
+      data:
+        sourceType: tool
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - variable: input
+          label: Sample base64 document bytes
+          type: paragraph
+          required: true
+          max_length: 8192
+          options: []
+        - variable: schema
+          label: Field type mapping as JSON
+          type: paragraph
+          required: true
+          max_length: 1600
+          options: []
+      height: 73
+      id: start
+      position:
+        x: 0
+        y: 100
+      positionAbsolute:
+        x: 0
+        y: 100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        provider_id: acedatacloud/ace_workflow_tools/ace_workflow_tools
+        provider_name: acedatacloud/ace_workflow_tools/ace_workflow_tools
+        provider_type: builtin
+        retry_config:
+          max_retries: 0
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        title: Extract Image Fields
+        tool_configurations:
+          media_type:
+            type: constant
+            value: image/png
+        tool_label: Extract Image Fields
+        tool_name: extract_fields
+        tool_node_version: '2'
+        tool_parameters:
+          document_base64:
+            type: variable
+            value:
+            - start
+            - input
+          field_schema:
+            type: variable
+            value:
+            - start
+            - schema
+        type: tool
+      height: 166
+      id: recover
+      position:
+        x: 300
+        y: 100
+      positionAbsolute:
+        x: 300
+        y: 100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - recover
+          - fields
+          value_type: object
+          variable: fields
+        - value_selector:
+          - recover
+          - model
+          value_type: string
+          variable: model
+        selected: true
+        title: Output
+        type: end
+      height: 270
+      id: end
+      position:
+        x: 600
+        y: 100
+      positionAbsolute:
+        x: 600
+        y: 100
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 60
+      y: 160
+      zoom: 0.8
+  rag_pipeline_variables: []

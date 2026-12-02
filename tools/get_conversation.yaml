@@ -1,0 +1,42 @@
+identity:
+  name: get_conversation
+  author: acedatacloud
+  label:
+    en_US: Read Saved Conversation
+    zh_Hans: 读取已保存的对话
+description:
+  human:
+    en_US: Read up to 20 visible user and assistant text messages from one conversation.
+    zh_Hans: 读取一个已保存会话最多 20 条用户和助手可见文本。
+  llm: Read visible user and assistant text for a previously saved Ace conversation by ID.
+parameters:
+  - name: conversation_id
+    type: string
+    required: true
+    label:
+      en_US: Saved conversation ID
+      zh_Hans: 已保存的对话 ID
+    human_description:
+      en_US: An ID from the Ace AI Dialogue API or List Saved Conversations.
+      zh_Hans: 从 Ace AI 对话 API 或已保存对话列表获取的 ID。
+    llm_description: The ID of a saved Ace AI Dialogue conversation.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    conversation_id: {type: string}
+    title: {type: string}
+    model: {type: string}
+    model_group: {type: string}
+    updated_at: {type: number}
+    messages:
+      type: array
+      items:
+        type: object
+        properties:
+          role: {type: string}
+          text: {type: string}
+    truncated: {type: boolean}
+extra:
+  python:
+    source: tools/get_conversation.py

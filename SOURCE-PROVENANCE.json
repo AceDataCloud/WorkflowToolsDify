@@ -1,0 +1,81 @@
+[
+  {
+    "repository": "https://github.com/AceDataCloud/ShortURLDify",
+    "commit": "0af450d940a98fcc0d839d28dd885b8c89229b4e",
+    "source_pr": "https://github.com/AceDataCloud/ShortURLDify/pull/1",
+    "plugin_identity": "acedatacloud/ace_short_url",
+    "files": [
+      "tools/client.py",
+      "tools/shorten_url.py",
+      "tools/shorten_url.yaml",
+      "tests/test_client.py",
+      "examples/shorten-link.dify.yml"
+    ]
+  },
+  {
+    "repository": "https://github.com/AceDataCloud/LocalizationDify",
+    "commit": "aaa6d96bb2c5a895019657f0f08d53f7243badb0",
+    "source_pr": "https://github.com/AceDataCloud/LocalizationDify/pull/1",
+    "plugin_identity": "acedatacloud/ace_localization",
+    "files": [
+      "tools/client.py",
+      "tools/content.py",
+      "tools/localize.py",
+      "tools/localize.yaml",
+      "tests/test_localization.py",
+      "examples/localize-json.dify.yml",
+      "examples/localize-text.dify.yml"
+    ]
+  },
+  {
+    "repository": "https://github.com/AceDataCloud/WebExtratorDify",
+    "commit": "d086ab3a300ecbde7229aae5aa2b0a85b07bc90d",
+    "source_pr": "https://github.com/AceDataCloud/WebExtratorDify/pull/1",
+    "plugin_identity": "acedatacloud/ace_webextrator",
+    "files": [
+      "tools/client.py",
+      "tools/contracts.py",
+      "tools/extract_page.py",
+      "tools/extract_page.yaml",
+      "tools/get_task.py",
+      "tools/get_task.yaml",
+      "tools/render_page.py",
+      "tools/render_page.yaml",
+      "tools/runtime.py",
+      "tests/test_webextrator.py",
+      "examples/extract-webpage.dify.yml",
+      "examples/recover-original-task.dify.yml",
+      "examples/render-webpage.dify.yml"
+    ]
+  },
+  {
+    "repository": "https://github.com/AceDataCloud/AIChatDify",
+    "commit": "f137aef47bfd4b9e2ebb5bb1964c75d6d0b29cb3",
+    "source_pr": "https://github.com/AceDataCloud/AIChatDify/pull/1",
+    "plugin_identity": "acedatacloud/ace_dialogue_history",
+    "files": [
+      "tools/client.py",
+      "tools/get_conversation.py",
+      "tools/get_conversation.yaml",
+      "tools/list_conversations.py",
+      "tools/list_conversations.yaml",
+      "tests/test_dialogue_history.py",
+      "examples/list-saved-conversations.dify.yml",
+      "examples/read-saved-conversation.dify.yml"
+    ]
+  },
+  {
+    "repository": "https://github.com/AceDataCloud/GeminiDocumentDify",
+    "commit": "3d734284dd29954d2eaf42759fabe78c1733861d",
+    "source_pr": "https://github.com/AceDataCloud/GeminiDocumentDify/pull/1",
+    "plugin_identity": "acedatacloud/ace_gemini_document",
+    "files": [
+      "tools/client.py",
+      "tools/extract_fields.py",
+      "tools/extract_fields.yaml",
+      "tests/test_gemini_document.py",
+      "examples/extract-image-fields.dify.yml",
+      "examples/extract-pdf-fields.dify.yml"
+    ]
+  }
+]
