@@ -1,0 +1,36 @@
+version: 0.1.0
+type: plugin
+author: acedatacloud
+name: ace_workflow_tools
+label:
+  en_US: Ace Workflow Tools
+  zh_Hans: Ace 工作流工具
+description:
+  en_US: Shorten links, localize strings, extract webpages, read saved dialogue and extract typed document fields.
+  zh_Hans: 提供短链、翻译、网页提取、已保存对话读取和文档字段提取。
+icon: icon.png
+icon_dark: icon.png
+tags: [productivity, search]
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/ace_workflow_tools.yaml
+meta:
+  version: 0.0.2
+  minimum_dify_version: 1.17.1
+  arch: [amd64, arm64]
+  runner:
+    language: python
+    version: '3.12'
+    entrypoint: main
+created_at: '2026-12-02T00:00:00+08:00'
+privacy: PRIVACY.md
+repo: https://github.com/AceDataCloud/WorkflowToolsDify
+contact: dev@acedata.cloud
+network:
+  domains:
+    - api.acedata.cloud

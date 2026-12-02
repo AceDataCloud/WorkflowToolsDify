@@ -1,0 +1,34 @@
+identity:
+  author: acedatacloud
+  name: ace_workflow_tools
+  label:
+    en_US: Ace Workflow Tools
+    zh_Hans: Ace 工作流工具
+  description:
+    en_US: Five document, link, localization, webpage and saved-dialogue workflows under one Ace credential.
+    zh_Hans: 用一个 Ace 凭据配置文档、短链、翻译、网页和已保存对话工具。
+  icon: icon.png
+  tags: [productivity, search]
+credentials_for_provider:
+  acedata_bearer_token:
+    type: secret-input
+    required: true
+    label:
+      en_US: Ace Data Cloud General application key
+      zh_Hans: Ace Data Cloud 通用应用密钥
+    help:
+      en_US: Grant the key access to the chosen services and the read-only models catalog.
+      zh_Hans: 应用密钥须允许所选服务及只读模型目录。
+    url: https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen
+extra:
+  python:
+    source: provider/ace_workflow_tools.py
+tools:
+  - tools/shorten_url.yaml
+  - tools/localize.yaml
+  - tools/extract_page.yaml
+  - tools/render_page.yaml
+  - tools/get_task.yaml
+  - tools/list_conversations.yaml
+  - tools/get_conversation.yaml
+  - tools/extract_fields.yaml

@@ -1,0 +1,152 @@
+app:
+  description: Translate a localization input and return the target text.
+  icon: 🌐
+  icon_background: '#E6F4FF'
+  icon_type: emoji
+  mode: workflow
+  name: Localize TEXT
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    sensitive_word_avoidance:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: start-localize
+      source: start
+      sourceHandle: source
+      target: localize
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: localize-end
+      source: localize
+      sourceHandle: source
+      target: end
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - variable: content
+          label: Content
+          type: paragraph
+          required: true
+          max_length: 4096
+          options: []
+      height: 73
+      id: start
+      position:
+        x: 0
+        y: 100
+      positionAbsolute:
+        x: 0
+        y: 100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        provider_id: acedatacloud/ace_workflow_tools/ace_workflow_tools
+        provider_name: acedatacloud/ace_workflow_tools/ace_workflow_tools
+        provider_type: builtin
+        retry_config:
+          max_retries: 0
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        title: Localize Text or JSON
+        tool_configurations:
+          format:
+            type: constant
+            value: text
+          locale:
+            type: constant
+            value: zh-CN
+        tool_label: Localize Text or JSON
+        tool_name: localize
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: variable
+            value:
+            - start
+            - content
+        type: tool
+      height: 166
+      id: localize
+      position:
+        x: 300
+        y: 100
+      positionAbsolute:
+        x: 300
+        y: 100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - localize
+          - localized_content
+          value_type: string
+          variable: localized_content
+        - value_selector:
+          - localize
+          - locale
+          value_type: string
+          variable: locale
+        selected: true
+        title: Output
+        type: end
+      height: 270
+      id: end
+      position:
+        x: 600
+        y: 100
+      positionAbsolute:
+        x: 600
+        y: 100
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 60
+      y: 160
+      zoom: 0.8
+  rag_pipeline_variables: []

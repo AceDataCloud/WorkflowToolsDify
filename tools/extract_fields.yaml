@@ -1,0 +1,71 @@
+identity:
+  name: extract_fields
+  author: acedatacloud
+  label:
+    en_US: Extract Typed Document Fields
+    zh_Hans: 提取带类型的文档字段
+description:
+  human:
+    en_US: Read document bytes already available in the workflow. Return only the named fields as JSON.
+    zh_Hans: 读取工作流已有的文档字节，并以 JSON 返回指定字段。
+  llm: Extract an explicit set of fields from inline PDF, PNG or JPEG bytes. Use null for missing fields.
+parameters:
+  - name: document_base64
+    type: string
+    required: true
+    label:
+      en_US: Base64 document bytes
+      zh_Hans: Base64 文档内容
+    human_description:
+      en_US: Standard base64 data, up to 4 MiB decoded.
+      zh_Hans: 标准 Base64 文档内容，解码后最多 4 MiB。
+    llm_description: Standard base64 of the document bytes, without a URL or data URI prefix.
+    form: llm
+  - name: media_type
+    type: select
+    required: true
+    default: application/pdf
+    label:
+      en_US: Document format
+      zh_Hans: 文档格式
+    human_description:
+      en_US: Select the original format of the document bytes.
+      zh_Hans: 选择文档字节的原始格式。
+    form: form
+    options:
+      - value: application/pdf
+        label:
+          en_US: PDF
+          zh_Hans: PDF
+      - value: image/png
+        label:
+          en_US: PNG
+          zh_Hans: PNG
+      - value: image/jpeg
+        label:
+          en_US: JPEG
+          zh_Hans: JPEG
+  - name: field_schema
+    type: string
+    required: true
+    label:
+      en_US: Field types as JSON
+      zh_Hans: JSON 字段类型
+    human_description:
+      en_US: 'For example {"order_id":"string","quantity":"integer"}.'
+      zh_Hans: '例如 {"order_id":"string","quantity":"integer"}。'
+    llm_description: JSON object mapping 1 to 12 field names to string, integer, number or boolean.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    fields:
+      type: object
+      description: Fields validated against the specified types. Missing values are null.
+      additionalProperties: true
+    model:
+      type: string
+      description: Ace Gemini model used to read the document.
+extra:
+  python:
+    source: tools/extract_fields.py

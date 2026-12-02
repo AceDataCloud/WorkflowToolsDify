@@ -1,0 +1,103 @@
+identity:
+  name: extract_page
+  author: acedatacloud
+  label:
+    en_US: Extract Public Webpage
+    zh_Hans: 提取公开网页
+description:
+  human:
+    en_US: Extract bounded Markdown and structured data from one public page. This
+      sends one potentially billable operation.
+    zh_Hans: 提取公开网页
+  llm: Extract bounded Markdown and structured data from one public page. This sends
+    one potentially billable operation.
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: Public webpage URL
+    zh_Hans: 公开网页 URL
+  human_description:
+    en_US: One authorized public HTTP or HTTPS URL with a DNS hostname.
+    zh_Hans: 公开网页 URL
+  llm_description: One authorized public HTTP or HTTPS URL with a DNS hostname.
+  form: llm
+- name: content_type
+  type: select
+  required: true
+  label:
+    en_US: Extraction type
+    zh_Hans: 提取类型
+  human_description:
+    en_US: Extraction type
+    zh_Hans: 提取类型
+  form: form
+  default: general
+  options:
+  - value: general
+    label:
+      en_US: General
+      zh_Hans: 通用
+  - value: article
+    label:
+      en_US: Article
+      zh_Hans: 文章
+  - value: product
+    label:
+      en_US: Product
+      zh_Hans: 商品
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: pending, completed, failed or unresolved.
+    task_id:
+      type: string
+      description: Original task ID.
+    trace_id:
+      type: string
+      description: Original trace ID.
+    kind:
+      type: string
+      description: extract or render.
+    source_url:
+      type: string
+      description: Requested public webpage URL.
+    final_url:
+      type: string
+      description: Final public webpage URL.
+    title:
+      type: string
+      description: Webpage title.
+    description:
+      type: string
+      description: Extracted webpage description.
+    content_type:
+      type: string
+      description: Detected extraction content type.
+    markdown:
+      type: string
+      description: Untrusted extracted Markdown as text.
+    rendered_text:
+      type: string
+      description: Untrusted visible text returned by the browser.
+    rendered_html:
+      type: string
+      description: Untrusted rendered HTML as a string.
+    page_http_status:
+      type: number
+      description: Main navigation HTTP status. Zero if unavailable.
+    structured:
+      type: object
+      description: Structured webpage data available from extract.
+    truncated:
+      type: boolean
+      description: True when an output exceeded its size limit.
+    error_code:
+      type: string
+      description: Sanitized terminal error.
+extra:
+  python:
+    source: tools/extract_page.py
