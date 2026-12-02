@@ -13,8 +13,9 @@ Configure one Ace Data Cloud General application key to use eight native tools i
 ## Setup
 
 1. Install the plugin in Dify 1.17.1 or later.
-2. Open **Ace Workflow Tools** under Tools and configure an [Ace Data Cloud General application key](https://platform.acedata.cloud/console/applications). Choose a key with access to the operations you intend to use and the read-only model catalog. Credential validation reads this catalog.
-3. Add a tool or import a [workflow example](https://github.com/AceDataCloud/WorkflowToolsDify/tree/main/examples). Choose your credential in each draft before using it.
+2. Sign in to [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications) and open **General Application**. If the application card has no key, select **Create API Key** to create its default key, then copy it. To create an additional restricted key, use **Manage Keys → Create**.
+3. Open **Ace Workflow Tools** under Tools and paste the raw key. Choose a key with access to the operations you intend to use and the read-only model catalog. Credential validation reads this catalog.
+4. Add a tool or import a [workflow example](https://github.com/AceDataCloud/WorkflowToolsDify/tree/main/examples). Choose your credential in each draft before using it.
 
 Short URL creates one link from an authorized HTTP or HTTPS destination. Localization translates text or JSON while preserving supported placeholders. Gemini Document Fields accepts up to 4 MiB of decoded inline bytes and 1–12 named fields with explicit types. Use the workflow output as structured data.
 
