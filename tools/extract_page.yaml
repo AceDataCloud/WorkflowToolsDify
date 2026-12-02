@@ -91,6 +91,8 @@ output_schema:
       description: Main navigation HTTP status. Zero if unavailable.
     structured:
       type: object
+      allOf:
+      - type: object
       description: Structured webpage data available from extract.
     truncated:
       type: boolean

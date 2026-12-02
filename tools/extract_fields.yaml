@@ -61,6 +61,8 @@ output_schema:
   properties:
     fields:
       type: object
+      allOf:
+      - type: object
       description: Fields validated against the specified types. Missing values are null.
       additionalProperties: true
     model:
