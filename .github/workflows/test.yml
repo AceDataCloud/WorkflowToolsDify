@@ -24,5 +24,5 @@ jobs:
           curl --fail --silent --show-error --location https://github.com/langgenius/dify-plugin-daemon/releases/download/0.6.15/dify-plugin-linux-amd64 --output "$RUNNER_TEMP/dify"
           echo "d0a1e3b25bd6c5f6cd749cad2cf04817ea808344e6cc07a2c49bb0108019ab93  $RUNNER_TEMP/dify" | sha256sum --check
           chmod +x "$RUNNER_TEMP/dify"
-          "$RUNNER_TEMP/dify" plugin package . -o "$RUNNER_TEMP/ace_workflow_tools-0.1.0.difypkg"
-          python -m zipfile -t "$RUNNER_TEMP/ace_workflow_tools-0.1.0.difypkg"
+          "$RUNNER_TEMP/dify" plugin package . -o "$RUNNER_TEMP/ace_workflow_tools-0.1.1.difypkg"
+          python -m zipfile -t "$RUNNER_TEMP/ace_workflow_tools-0.1.1.difypkg"
