@@ -26,7 +26,7 @@ Configure one Ace Data Cloud General application key to use eight native tools i
 
 1. Install the plugin in Dify 1.17.1 or later.
    Network connection: the Dify server needs outbound HTTPS access to `api.acedata.cloud`.
-2. Sign in to [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications) and open **General Application**. If the application card has no key, select **Create API Key** to create its default key, then copy it. To create an additional restricted key, use **Manage Keys → Create**.
+2. Sign in to [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen) and open **General Application**. If the application card has no key, select **Create API Key** to create its default key, then copy it. To create an additional restricted key, use **Manage Keys → Create**.
 3. Open **Ace Workflow Tools** under Tools and paste the raw key. Choose a key with access to the operations you intend to use and the read-only model catalog. Credential validation reads this catalog.
 4. Add a tool or import a [workflow example](https://github.com/AceDataCloud/WorkflowToolsDify/tree/main/examples). Choose your credential in each draft before using it.
 
