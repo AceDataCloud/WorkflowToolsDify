@@ -1,5 +1,17 @@
 # Ace Workflow Tools for Dify
 
+> **Retirement planned.** Ace Workflow Tools remains available for existing Dify workspaces during migration. Before changing an existing workflow, export a copy and record the plugin version and its expected inputs and outputs. [v0.1.3](https://github.com/AceDataCloud/WorkflowToolsDify/releases/tag/v0.1.3) is the current author package for workspaces that allow local installation. Marketplace users should retain the current signed installation while migrating.
+
+| Existing tool | Migration note |
+| --- | --- |
+| Shorten URL | Use the documented Short URL API. Map the original destination and short URL fields. |
+| Localize Text or JSON | Use the documented Localization API. Check placeholder preservation and both text and JSON output. |
+| Extract Page, Render Page, Get Original Task | Use the corresponding WebExtrator APIs. Keep the original task or trace ID and reconnect polling to the same request. |
+| List Saved Conversations, Read Saved Conversation | Use the documented saved-conversation API with the same access limits and page controls. |
+| Extract Typed Document Fields | Keep the existing version until your replacement has been checked against the required field types and empty values. |
+
+The integration's built-in versions and current tool IDs remain available in the release history. Use a test copy to verify every replacement before switching a live workflow.
+
 Configure one Ace Data Cloud General application key to use eight native tools in five workflow areas. Each tool retains its own inputs and outputs.
 
 | Area | Native tools | Result |
